@@ -154,6 +154,15 @@ main{width:min(100%,520px);margin:0 auto;padding:28px 16px 100px}
 .vbody p b{color:var(--red)}
 .tapl,.tapr{position:absolute;z-index:1;top:80px;bottom:0;width:40%;border:0;background:none;cursor:pointer}
 .tapl{left:0}.tapr{right:0;width:60%}
+/* story slides that show a piece of work in full */
+.vimg{display:none}
+.frame.work{background:#0C1014}
+.frame.work::after{display:none}
+.frame.work .vimg{display:block;position:absolute;left:0;top:76px;width:100%;height:calc(100% - 198px);object-fit:contain}
+.frame.work .vbody{bottom:auto;top:calc(100% - 110px)}
+.frame.work .when{display:none}
+.frame.work h3{font-size:19px;margin:0 0 4px}
+.frame.work .vbody p{font-size:15px;line-height:1.35}
 /* phone */
 .mtop,.mbar{display:none}
 @media(max-width:860px){
@@ -317,6 +326,7 @@ body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helve
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Job story">
   <div class="frame" id="frame">
+    <img class="vimg" id="vimg" alt="">
     <div class="bars" id="bars"></div>
     <div class="vh"><i></i><div><b id="vorg"></b><small id="vrole"></small></div><button class="vclose" id="vclose" aria-label="Close">&times;</button></div>
     <button class="tapl" id="tapl" aria-label="Previous"></button>
@@ -340,7 +350,10 @@ const STORIES = [
   {short:'Barnyard', org:'Barnyard Records, Los Angeles', role:'Marketing & Operations Intern', when:'Summer 2026', img:'img/byr-carousel-1.jpg', slides:[
     'Restructured email and SMS flows to improve client conversions, mapped customer and business workflows, and made production tip carousels for Instagram.']},
   {short:'TTI', org:'Techtronic Industries, Chicago', role:'Field Sales & Marketing Intern', when:'Summer 2026', img:'img/milwaukee.jpg', slides:[
-    'Supported sales, merchandising and store operations across seven regional locations, using promo flyers and in-store merchandising to drive Milwaukee sales.']}
+    'Supported sales, merchandising and store operations across seven regional locations, using promo flyers and in-store merchandising to drive Milwaukee sales.',
+    {img:'img/tti-beat-the-heat.jpg', title:'Beat the Heat flyer', text:'Promo flyer for Ryobi misting fans.'},
+    {img:'img/tti-summer-expo.jpg', title:'Summer Solution Expo flyer', text:'Save the date for a live Ryobi 40V demo event.'},
+    {img:'img/tti-prime.jpg', title:'Ryobi ONE+ PRIME', text:'Concept only: a battery health dock I pitched for Operation Innovation.'}]}
 ];
 
 const POSTS = [
@@ -420,21 +433,25 @@ sbox.innerHTML = STORIES.map((s,i) => '<button class="story" data-i="' + i + '">
 const V = document.getElementById('viewer'), F = document.getElementById('frame'), bars = document.getElementById('bars');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let si = 0, sl = 0, t0 = 0, raf = 0, opener = null;
-const DUR = 5000;
+const DUR = 5000, WORK_DUR = 8000;
+const vimg = document.getElementById('vimg');
 const render = () => {
-  const s = STORIES[si];
-  F.style.backgroundImage = 'url(' + s.img + ')';
+  const s = STORIES[si], w = s.slides[sl].img ? s.slides[sl] : null;
+  F.classList.toggle('work', !!w);
+  F.style.backgroundImage = w ? 'none' : 'url(' + s.img + ')';
+  if (w) { vimg.src = w.img; vimg.alt = w.title; } else { vimg.removeAttribute('src'); vimg.alt = ''; }
+  s.slides.forEach(x => { if (x.img) new Image().src = x.img; });
   document.getElementById('vorg').textContent = s.org;
   document.getElementById('vrole').textContent = 'Highlights';
   document.getElementById('vwhen').textContent = s.when;
-  document.getElementById('vtitle').textContent = s.role;
-  document.getElementById('vtext').innerHTML = s.slides[sl];
+  document.getElementById('vtitle').textContent = w ? w.title : s.role;
+  document.getElementById('vtext').innerHTML = w ? w.text : s.slides[sl];
   bars.innerHTML = s.slides.map((_,k) => '<i><b style="width:' + (k < sl ? 100 : 0) + '%"></b></i>').join('');
   t0 = performance.now();
 };
 const tick = now => {
   const b = bars.children[sl]?.firstChild; if (!b) return;
-  const k = Math.min(1, (now - t0) / DUR);
+  const k = Math.min(1, (now - t0) / (STORIES[si].slides[sl].img ? WORK_DUR : DUR));
   b.style.width = (k * 100) + '%';
   if (k >= 1) next(); else raf = requestAnimationFrame(tick);
 };
