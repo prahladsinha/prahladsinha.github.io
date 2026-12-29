@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>
 /* VOICE a social profile you scroll like your own feed: casual, quick, still professional
-   IDEA his marketing work as posts, his jobs as stories, his results where follower counts go
-   PICTURE profile header with headshot and story bubbles, then a single-column feed of real work
+   IDEA his marketing work as posts, his jobs as three short lines, his results where follower counts go
+   PICTURE profile header with headshot, then a single-column feed of real work
    COLOUR riso paper, ink, red accent, UA navy support
    TYPE Archivo for UI and captions, Anton for name and numbers
    LAYOUT phone-width feed centered; sidebar on desktop, bottom tab bar on phones */
@@ -59,14 +59,6 @@ main{width:min(100%,520px);margin:0 auto;padding:28px 16px 100px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
 .btn.main{background:var(--red);border-color:var(--red);color:var(--ink)}
 .btn:hover{border-color:var(--ink)}
-/* stories */
-.stories{display:flex;gap:16px;overflow-x:auto;padding:22px 2px 18px;scrollbar-width:none}
-.stories::-webkit-scrollbar{display:none}
-.story{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;background:none;border:0;padding:0;cursor:pointer}
-.ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),var(--navy),var(--red))}
-.ring i{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:center/cover no-repeat}
-.story.seen .ring{background:var(--line)}
-.story small{font-size:12px;font-weight:700;line-height:1.2;text-align:center}
 /* tabs */
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line);margin-bottom:18px}
 .tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:none;border:0;border-top:2px solid transparent;margin-top:-1.5px;font-weight:700;color:var(--mute);cursor:pointer}
@@ -121,9 +113,6 @@ main{width:min(100%,520px);margin:0 auto;padding:28px 16px 100px}
   .stats{grid-template-columns:repeat(3,max-content);gap:40px;text-align:left;margin:18px 0 14px}
   .stats span{max-width:15ch}
   .btns{max-width:480px}
-  .stories{gap:34px;padding:34px 0 30px 30px}
-  .story{width:96px}.ring{width:92px;height:92px}
-  .story small{font-size:13px}
   .grid{gap:5px}
 }
 /* post modal */
@@ -133,36 +122,6 @@ main{width:min(100%,520px);margin:0 auto;padding:28px 16px 100px}
 .pbox{position:relative;width:min(100%,480px)}
 .pbox .post{margin:0}
 .pclose{position:absolute;z-index:3;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);font-size:24px;line-height:1;cursor:pointer}
-/* story viewer */
-.viewer{position:fixed;inset:0;z-index:50;background:rgba(10,9,8,.94);display:none;place-items:center}
-.viewer.on{display:grid}
-.frame{position:relative;width:min(100vw,440px);height:min(100dvh,780px);background:var(--navy) center/cover no-repeat;overflow:hidden;color:#fff}
-@media(min-width:480px){.frame{border-radius:14px}}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.15) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.85))}
-.bars{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:4px}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff}
-.vh{position:absolute;z-index:2;top:26px;left:14px;right:14px;display:flex;align-items:center;gap:10px}
-.vh i{width:34px;height:34px;border-radius:50%;flex:none;background:var(--red) url(img/headshot.jpg) 50% 30%/165% no-repeat}
-.vh b{font-size:15px;display:block;line-height:1.2}
-.vh small{font-size:13px;opacity:.85;display:block}
-.vclose{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
-.vbody{position:absolute;z-index:2;left:20px;right:20px;bottom:36px}
-.vbody .when{color:var(--red);font-weight:800;font-size:15px;margin:0 0 4px}
-.vbody h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,8vw,36px);line-height:1.05;margin:0 0 12px}
-.vbody p{font-size:18px;line-height:1.45;margin:0}
-.vbody p b{color:var(--red)}
-.tapl,.tapr{position:absolute;z-index:1;top:80px;bottom:0;width:40%;border:0;background:none;cursor:pointer}
-.tapl{left:0}.tapr{right:0;width:60%}
-/* story slides that show a piece of work in full */
-.vimg{display:none}
-.frame.work{background:#0C1014}
-.frame.work::after{display:none}
-.frame.work .vimg{display:block;position:absolute;left:0;top:76px;width:100%;height:calc(100% - 198px);object-fit:contain}
-.frame.work .vbody{bottom:auto;top:calc(100% - 110px)}
-.frame.work .when{display:none}
-.frame.work h3{font-size:19px;margin:0 0 4px}
-.frame.work .vbody p{font-size:15px;line-height:1.35}
 /* phone */
 .mtop,.mbar{display:none}
 @media(max-width:860px){
@@ -180,13 +139,12 @@ main{width:min(100%,520px);margin:0 auto;padding:28px 16px 100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* match Instagram's system font */
 body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.side .logo,.prof h1,.stats b,.textcard p,.textcard small,.vbody h3,.mtop b,.grid .txt{font-family:inherit}
+.side .logo,.prof h1,.stats b,.textcard p,.textcard small,.mtop b,.grid .txt{font-family:inherit}
 .side .logo{font-weight:700;font-size:26px}
 .mtop b{font-weight:700;font-size:20px}
 .prof h1{text-transform:none;font-weight:600;font-size:clamp(22px,5.5vw,26px);line-height:1.2}
 .stats b{font-weight:700;font-size:clamp(18px,5vw,22px)}
 .textcard p{font-weight:800;text-transform:none;font-size:clamp(34px,9vw,52px);line-height:1.05}
-.vbody h3{font-weight:700;font-size:clamp(24px,6.5vw,30px);line-height:1.15}
 .grid .txt{font-weight:800;font-size:clamp(14px,4vw,20px)}
 @media(min-width:861px){.prof h1{font-size:28px}.stats b{font-size:24px}}
 .side .logo{display:block;margin:0 0 26px 10px}.side .logo img{display:block;width:132px;height:auto}
@@ -224,8 +182,6 @@ body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helve
 /* Instagram-style dark mode */
 :root{color-scheme:dark;--bg:#0C1014;--card:#16191E;--line:#262A30;--ink:#F5F5F5;--mute:#A8A8A8}
 .side .logo img,.mlogo img{filter:invert(1)}
-.ring{background:var(--red)}
-.story.seen .ring{background:#363A40}
 .btn{background:#25292E;border-color:#25292E}
 .btn:hover{border-color:#4a4f56}
 .btn.main{background:#25292E;border-color:#25292E;color:var(--ink)}
@@ -255,6 +211,40 @@ body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helve
   .stats b{display:block;font-size:16px}
   .bio{margin:16px 0 14px}
 }
+/* jobs */
+.jobs{list-style:none;margin:30px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.jobs li{border-top:2px solid var(--red);padding-top:12px;font-size:15px;line-height:1.35}
+.jobs b,.jobs span,.jobs small{display:block}
+.jobs span{margin:2px 0}.jobs small{color:var(--mute);font-size:13px}
+@media(max-width:620px){.jobs{grid-template-columns:1fr;gap:12px;margin:22px 0 20px}.jobs li{padding-top:9px;border-top:1px solid var(--line)}}
+/* grid: whole images, title plus result */
+.grid{gap:5px}
+.grid button,.slides img{aspect-ratio:3/4}
+.grid button span{padding:44px 12px 11px;font-size:13px;font-weight:500;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.88) 62%)}
+.grid button span b{display:block;font-size:15px;font-weight:700}
+.grid button::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .15s}
+.grid button:hover::after{opacity:.1}
+.cta{aspect-ratio:3/4;background:var(--red);color:#0C1014;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;text-decoration:none;font-size:15px;font-weight:600}
+.cta b{font-size:clamp(17px,3vw,28px);line-height:1.1;margin-bottom:4px}
+.cta:hover{background:#ff5b54}
+@media(max-width:620px){.grid button span{padding:30px 7px 7px;font-size:11px}.grid button span b{font-size:12px}.cta{padding:8px;font-size:12px}}
+/* project popup */
+.arrow[hidden]{display:none}
+.pmodal{background:rgba(6,8,10,.93)}
+.cap a{color:var(--ink);font-weight:600}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.pnav button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#25292E;color:var(--ink);font-weight:600;cursor:pointer}
+.pnav button:hover{background:#363A40}
+.pclose{background:#25292E;color:var(--ink)}
+@media(min-width:861px){
+  .pbox{width:min(100%,1000px,calc((100vh - 110px)*.75 + 420px))}
+  .pbox .post{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto auto auto auto 1fr;align-items:start}
+  .pbox .post>*{grid-column:2}
+  .pbox .media{grid-column:1;grid-row:1/7;align-self:stretch;display:grid}
+  .pbox .dots{position:absolute;z-index:2;left:0;width:calc(100% - 420px);bottom:70px;justify-content:center}
+  .pbox .dots i{background:rgba(255,255,255,.55);box-shadow:0 0 3px #000}.pbox .dots i.on{background:var(--red)}
+  .pbox .ph{padding:18px 64px 12px 20px}.pbox .cap{padding:12px 20px 14px}.pbox .result{margin:8px 20px 0;justify-self:start}.pbox .acts{padding:8px 20px 0}.pbox .why{padding:0 20px 0 38px;font-size:15px}.pbox .cmts{margin:0 20px}
+}
 </style>
 </head>
 <body id="top">
@@ -278,38 +268,26 @@ body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helve
     <div class="stats">
       <p title="Weekly combo kit sales from my promo flyers at TTI"><b>+200%</b> kit sales</p>
       <p title="Shares on one of my BYR Instagram carousels"><b>426</b> shares</p>
-      <p title="Attendees at the first Wildcat Hangout I promoted"><b>20</b> attendees</p>
+      <p title="Books donated in one week for the Pi Beta Phi literacy drive"><b>10,000+</b> books</p>
     </div>
     <div class="bio">
       <p class="cat">Marketing · Chicago, IL</p>
       <p>Business Marketing at the University of Arizona, Eller College. Graduating May 2027.</p>
       <p>Social content, email and SMS flows, and in-store campaigns. Looking for a full-time marketing job, ideally in Chicago.</p>
     </div>
-    <div class="btns">
-      <a class="btn main" href="mailto:prahladsinha2@gmail.com">Email me</a>
-      <a class="btn" href="https://prahladsinha.github.io/Prahlad_Sinha_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/prahladsinha/">LinkedIn</a>
-    </div>
     </section>
 
-    <div class="stories" id="stories" aria-label="Jobs, tap to view"></div>
+    <ul class="jobs" aria-label="Jobs">
+      <li><b>Barnyard Records</b><span>Marketing &amp; Operations Intern</span><small>Summer 2026</small></li>
+      <li><b>Techtronic Industries</b><span>Field Sales &amp; Marketing Intern</span><small>Summer 2026</small></li>
+      <li><b>McGuire Center</b><span>Business Consultant &amp; Social Media Coordinator</span><small>Aug 2025 to Jan 2026</small></li>
+    </ul>
 
     <div class="tabs one"><h2 class="tab" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Projects</h2></div>
 
     <div id="feed" hidden></div>
     <div id="grid" class="grid" aria-label="Projects"></div>
 
-    <div class="end">
-      <div class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
-      <h2>You're all caught up</h2>
-      <p>Want to see more? Let's talk.</p>
-      <div class="btns">
-        <a class="btn main" href="mailto:prahladsinha2@gmail.com">Email me</a>
-        <a class="btn" href="https://prahladsinha.github.io/Prahlad_Sinha_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/prahladsinha/">LinkedIn</a>
-      </div>
-      <p style="margin-top:14px;font-size:14px">prahladsinha2@gmail.com</p>
-    </div>
   </main>
 </div>
 
@@ -320,20 +298,9 @@ body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helve
   <a class="nav" href="mailto:prahladsinha2@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
 </nav>
 
-<div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-label="Post"><div class="pbox"><button class="pclose" id="pclose" aria-label="Close">&times;</button><div id="pslot"></div></div></div>
+<div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-label="Project"><div class="pbox"><button class="pclose" id="pclose" aria-label="Close">&times;</button><div id="pslot"></div><div class="pnav"><button id="pprev">&lsaquo; Previous</button><button id="pnext">Next project &rsaquo;</button></div></div></div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Job story">
-  <div class="frame" id="frame">
-    <img class="vimg" id="vimg" alt="">
-    <div class="bars" id="bars"></div>
-    <div class="vh"><i></i><div><b id="vorg"></b><small id="vrole"></small></div><button class="vclose" id="vclose" aria-label="Close">&times;</button></div>
-    <button class="tapl" id="tapl" aria-label="Previous"></button>
-    <button class="tapr" id="tapr" aria-label="Next"></button>
-    <div class="vbody"><p class="when" id="vwhen"></p><h3 id="vtitle"></h3><p id="vtext"></p></div>
-  </div>
-</div>
 
 <script>
 {
@@ -344,39 +311,33 @@ const ICON = {
   repost: '<svg viewBox="0 0 24 24"><path d="M5 9h12l-3-3M19 15H7l3 3"/></svg>'
 };
 
-const STORIES = [
-  {short:'McGuire', org:'McGuire Center for Entrepreneurship', role:'Business Consultant & Social Media Coordinator', when:'Fall 2025', img:'img/tabling.jpg', slides:[
-    'Tracked social metrics to refine content and boost engagement, led weekly campus tabling events, and connected student entrepreneurs with university resources.']},
-  {short:'Barnyard', org:'Barnyard Records, Los Angeles', role:'Marketing & Operations Intern', when:'Summer 2026', img:'img/byr-carousel-1.jpg', slides:[
-    'Restructured email and SMS flows to improve client conversions, mapped customer and business workflows, and made production tip carousels for Instagram.']},
-  {short:'TTI', org:'Techtronic Industries, Chicago', role:'Field Sales & Marketing Intern', when:'Summer 2026', img:'img/milwaukee.jpg', slides:[
-    'Supported sales, merchandising and store operations across seven regional locations, using promo flyers and in-store merchandising to drive Milwaukee sales.',
-    {img:'img/tti-beat-the-heat.jpg', title:'Beat the Heat flyer', text:'Promo flyer for Ryobi misting fans.'},
-    {img:'img/tti-summer-expo.jpg', title:'Summer Solution Expo flyer', text:'Save the date for a live Ryobi 40V demo event.'},
-    {img:'img/tti-prime.jpg', title:'Ryobi ONE+ PRIME', text:'Concept only: a battery health dock I pitched for Operation Innovation.'}]}
-];
-
 const POSTS = [
-  {id:'byr-carousel', org:'Barnyard Records', sub:'Instagram carousel · Aug 2026', imgs:[1,2,3,4,5].map(n=>'img/byr-carousel-'+n+'.jpg'), alt:'BYR production tip carousel slide',
+  {id:'sinh', tile:['SINH brand and Laylo','355 sign-ups'], org:'SINH', sub:'Brand site and fan sign-ups', cover:'img/sinh-tile.jpg', imgs:['img/sinh-1.jpg','img/sinh-2.jpg','img/sinh-3.jpg'], alt:'SINH brand and sign-up flow',
+   result:'<b>355</b> fan sign-ups',
+   cap:'SINH is my own music project, and it taught me how to build a brand from nothing. I kept it to one logo, four colors and one mood, then ordered the site around what a promoter needs to know. For fans, I post Instagram stories asking people to reply with a certain word. That sends an automatic DM with a Laylo sign-up link and a folder of my music. About 70% of the people who signed up also chose to auto-save my future releases. <a href="https://officiallysinh.github.io" target="_blank" rel="noopener">See the site</a>', tags:'#branding #instagram #laylo'},
+  {id:'byr-carousel', tile:['Barnyard carousel','426 shares'], org:'Barnyard Records', sub:'Instagram carousel · Aug 2026', imgs:[1,2,3,4,5].map(n=>'img/byr-carousel-'+n+'.jpg'), alt:'BYR production tip carousel slide',
    counts:{heart:'851', chat:'17', repost:'20', share:'426'},
    cap:'One of the production tip carousels I made for BYR\'s Instagram. I came up with the idea, found the visuals, wrote the caption and scheduled it. What drove the engagement:', tags:'#socialcontent #instagram',
    why:['A tip producers could try the same day, shown step by step with real Serum screenshots','Meme visuals that made it fun to swipe through and worth saving','A question in the caption (\u201cIs this the best crunchy white noise method??\u201d) that got producers sharing their own methods in the comments'],
    comments:['Thanks will try today','I learn better watching something I suppose but saving this \ud83e\udd0c','do y\u2019all group your sub in a chain with your bass sounds or leave it on its own?']},
-  {id:'flowchart', org:'Barnyard Records', sub:'Email and SMS flows', imgs:['img/byr-flowchart.jpg'], alt:'BYR user acquisition flowchart, details blurred', fit:'contain',
-   result:'Rebuilt the email and SMS sequences',
-   cap:'Mapped BYR\'s whole funnel in Miro, from first touch to winback. It showed where clients dropped off, so I rebuilt the email and SMS sequences around those gaps. Details blurred to keep client info confidential.', tags:'#email #sms #funnel'},
-  {id:'demo-day', org:'Techtronic Industries', sub:'Milwaukee Demo Day', imgs:['img/milwaukee.jpg'], alt:'Milwaukee and Home Depot team on Demo Day',
+  {id:'book-drive', tile:['Literacy book drive','10,000+ books'], org:'Zeta Psi', sub:'Pi Beta Phi literacy drive', imgs:['img/bookdrive.jpg'], alt:'Truck loaded with donated books',
+   result:'<b>10,000+</b> books and <b>$5,000</b> in one week',
+   cap:'As lead philanthropy organizer, I sourced books in bulk from Facebook Marketplace, Goodwill and local stores.', tags:'#community'},
+  {id:'flyers', tile:['Ryobi promo flyer','+200% kit sales'], org:'Techtronic Industries', sub:'Ryobi promo flyer', imgs:['img/tti-summer-expo.jpg'], alt:'Summer Solution Expo flyer',
+   result:'<b>+200%</b> weekly combo kit sales from my flyers',
+   cap:'A save the date for a live Ryobi 40V demo event, one of the promo flyers I designed for stores over the summer.', tags:'#print #retail'},
+  {id:'demo-day', tile:['Milwaukee Demo Day','500%+ of daily sales'], org:'Techtronic Industries', sub:'Milwaukee Demo Day', imgs:['img/milwaukee.jpg'], alt:'Milwaukee and Home Depot team on Demo Day',
    result:'<b>500%+</b> of daily sales average',
    cap:'Started prepping weeks before Demo Day. I briefed coworkers on the featured products and talking points, put flyers up around the store, and reached out to clients myself.', tags:'#retail #inperson'},
-  {id:'hangout', org:'McGuire Center', sub:'Wildcat Hangout launch', imgs:['img/tabling.jpg','img/hangout.jpg','img/storyboard.jpg'], alt:'Wildcat Hangout for Entrepreneurs',
+  {id:'hangout', tile:['Wildcat Hangout launch','20 attendees'], org:'McGuire Center', sub:'Wildcat Hangout launch', imgs:['img/tabling.jpg','img/hangout.jpg','img/storyboard.jpg'], alt:'Wildcat Hangout for Entrepreneurs',
    result:'<b>20</b> attendees at the first event',
    cap:'To launch the first Wildcat Hangout for Entrepreneurs, I posted on social media and tabled across campus, pitching the event to students face to face.', tags:'#events #campus'},
-  {id:'tie-on-the-fly', org:'Launch Lab Entrepreneur Competition', sub:'Tie-on-the-Fly pitch · Oct 2025', imgs:['img/tie-flyer.jpg','img/tie-1.jpg','img/tie-2.jpg'], alt:'Tie-on-the-Fly prototype and Launch Lab pitch night',
+  {id:'flowchart', tile:['Email and SMS flows','Full funnel mapped'], org:'Barnyard Records', sub:'Email and SMS flows', imgs:['img/byr-flowchart.jpg'], alt:'BYR user acquisition flowchart, details blurred', fit:'contain',
+   result:'Rebuilt the email and SMS sequences',
+   cap:'Mapped BYR\'s whole funnel in Miro, from first touch to winback. It showed where clients dropped off, so I rebuilt the email and SMS sequences around those gaps. Details blurred to keep client info confidential.', tags:'#email #sms #funnel'},
+  {id:'tie-on-the-fly', tile:['Tie-on-the-Fly pitch','1st of 12 teams'], org:'Launch Lab Entrepreneur Competition', sub:'Tie-on-the-Fly pitch · Oct 2025', imgs:['img/tie-flyer.jpg','img/tie-1.jpg','img/tie-2.jpg'], alt:'Tie-on-the-Fly prototype and Launch Lab pitch night',
    result:'<b>1st place</b> out of 12 teams',
-   cap:'At Launch Lab\'s Idea to Impact event at Hub Tucson First, with leaders from JPMorgan Chase, Caterpillar and Raytheon in the room, we got a box of random items and 45 minutes to invent a product, pick a target audience and build a full pitch. Our answer was Tie-on-the-Fly, made for college students who can\'t tie a tie. You drape the tie over the model, loop it through, and the knot ties itself. We built the prototype from a pool noodle, dowels and rubber bands.', tags:'#product #pitch'},
-  {id:'book-drive', org:'Zeta Psi', sub:'Pi Beta Phi literacy drive', imgs:['img/bookdrive.jpg'], alt:'Truck loaded with donated books',
-   result:'<b>10,000+</b> books and <b>$5,000</b> in one week',
-   cap:'As lead philanthropy organizer, I sourced books in bulk from Facebook Marketplace, Goodwill and local stores.', tags:'#community'}
+   cap:'At Launch Lab\'s Idea to Impact event at Hub Tucson First, with leaders from JPMorgan Chase, Caterpillar and Raytheon in the room, we got a box of random items and 45 minutes to invent a product, pick a target audience and build a full pitch. Our answer was Tie-on-the-Fly, made for college students who can\'t tie a tie. You drape the tie over the model, loop it through, and the knot ties itself. We built the prototype from a pool noodle, dowels and rubber bands.', tags:'#product #pitch'}
 ];
 
 const feed = document.getElementById('feed'), grid = document.getElementById('grid');
@@ -396,9 +357,8 @@ feed.innerHTML = POSTS.map(p => {
     (p.comments ? '<div class="cmts"><p class="ch">From the comments</p>' + p.comments.map(c => '<p class="cm"><b>producer</b>' + c + '</p>').join('') + '</div>' : '') + '</article>';
 }).join('');
 
-grid.innerHTML = POSTS.map(p => p.text
-  ? '<button class="txt" data-id="' + p.id + '">' + p.text + '<span>' + p.sub + '</span></button>'
-  : '<button data-id="' + p.id + '" style="background-image:url(' + p.imgs[0] + ')' + (p.fit ? ';background-size:contain;background-color:#f3f3f5' : '') + '"><span>' + p.sub + '</span></button>').join('');
+grid.innerHTML = POSTS.map(p => '<button data-id="' + p.id + '" style="background-image:url(' + (p.cover || p.imgs[0]) + ')' + (p.fit ? ';background-size:contain;background-color:#f3f3f5' : '') + '"><span><b>' + p.tile[0] + '</b>' + p.tile[1] + '</span></button>').join('') +
+  '<a class="cta" href="mailto:prahladsinha2@gmail.com"><b>Want to talk?</b>Email me</a>';
 
 // carousels
 const bind = post => {
@@ -407,74 +367,41 @@ const bind = post => {
   const go = d => s.scrollBy({left: d * s.clientWidth, behavior: 'smooth'});
   post.querySelector('.arrow.l')?.addEventListener('click', () => go(-1));
   post.querySelector('.arrow.r')?.addEventListener('click', () => go(1));
-  s.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
-  s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); dots.forEach((d,k) => d.classList.toggle('on', k === i)); }, {passive:true});
+  const L = post.querySelector('.arrow.l'), R = post.querySelector('.arrow.r');
+  const mark = i => { dots.forEach((d,k) => d.classList.toggle('on', k === i)); if (L) { L.hidden = i === 0; R.hidden = i === s.children.length - 1; } };
+  s.addEventListener('scroll', () => mark(Math.round(s.scrollLeft / s.clientWidth)), {passive:true}); mark(0);
 };
 
-// grid opens posts in a popup
+// grid opens posts in a popup; each one has its own link, like /#book-drive
 const PM = document.getElementById('pmodal'), slot = document.getElementById('pslot');
-let pOpener = null;
-const closePost = () => { PM.classList.remove('on'); slot.innerHTML = ''; document.body.style.overflow = ''; pOpener && pOpener.focus(); };
-grid.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  pOpener = b;
-  const c = document.getElementById(b.dataset.id).cloneNode(true); c.removeAttribute('id');
+let cur = -1;
+const show = i => {
+  cur = (i + POSTS.length) % POSTS.length;
+  const id = POSTS[cur].id, c = document.getElementById(id).cloneNode(true); c.removeAttribute('id');
   slot.innerHTML = ''; slot.appendChild(c); bind(c);
-  PM.classList.add('on'); document.body.style.overflow = 'hidden';
-  document.getElementById('pclose').focus();
-});
+  PM.classList.add('on'); PM.scrollTop = 0; document.body.style.overflow = 'hidden';
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+};
+const closePost = () => {
+  const b = grid.children[cur]; PM.classList.remove('on'); slot.innerHTML = ''; document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search); b && b.focus();
+};
+const fromLink = () => { const i = POSTS.findIndex(p => '#' + p.id === location.hash); if (i >= 0) show(i); };
+grid.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(POSTS.findIndex(p => p.id === b.dataset.id)); document.getElementById('pclose').focus(); } });
 document.getElementById('pclose').addEventListener('click', closePost);
+document.getElementById('pprev').addEventListener('click', () => show(cur - 1));
+document.getElementById('pnext').addEventListener('click', () => show(cur + 1));
 PM.addEventListener('click', e => { if (e.target === PM) closePost(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && PM.classList.contains('on')) closePost(); });
-
-// stories
-const sbox = document.getElementById('stories');
-sbox.innerHTML = STORIES.map((s,i) => '<button class="story" data-i="' + i + '"><span class="ring"><i style="background-image:url(' + s.img + ')"></i></span><small>' + s.short + '</small></button>').join('');
-const V = document.getElementById('viewer'), F = document.getElementById('frame'), bars = document.getElementById('bars');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let si = 0, sl = 0, t0 = 0, raf = 0, opener = null;
-const DUR = 5000, WORK_DUR = 8000;
-const vimg = document.getElementById('vimg');
-const render = () => {
-  const s = STORIES[si], w = s.slides[sl].img ? s.slides[sl] : null;
-  F.classList.toggle('work', !!w);
-  F.style.backgroundImage = w ? 'none' : 'url(' + s.img + ')';
-  if (w) { vimg.src = w.img; vimg.alt = w.title; } else { vimg.removeAttribute('src'); vimg.alt = ''; }
-  s.slides.forEach(x => { if (x.img) new Image().src = x.img; });
-  document.getElementById('vorg').textContent = s.org;
-  document.getElementById('vrole').textContent = 'Highlights';
-  document.getElementById('vwhen').textContent = s.when;
-  document.getElementById('vtitle').textContent = w ? w.title : s.role;
-  document.getElementById('vtext').innerHTML = w ? w.text : s.slides[sl];
-  bars.innerHTML = s.slides.map((_,k) => '<i><b style="width:' + (k < sl ? 100 : 0) + '%"></b></i>').join('');
-  t0 = performance.now();
-};
-const tick = now => {
-  const b = bars.children[sl]?.firstChild; if (!b) return;
-  const k = Math.min(1, (now - t0) / (STORIES[si].slides[sl].img ? WORK_DUR : DUR));
-  b.style.width = (k * 100) + '%';
-  if (k >= 1) next(); else raf = requestAnimationFrame(tick);
-};
-const start = () => { cancelAnimationFrame(raf); render(); if (!reduce) raf = requestAnimationFrame(tick); };
-const next = () => {
-  if (sl < STORIES[si].slides.length - 1) sl++;
-  else { sbox.children[si].classList.add('seen'); if (si < STORIES.length - 1) { si++; sl = 0; } else return close(); }
-  start();
-};
-const prev = () => { if (sl > 0) sl--; else if (si > 0) { si--; sl = 0; } start(); };
-const open = i => { opener = document.activeElement; si = i; sl = 0; V.classList.add('on'); document.body.style.overflow = 'hidden'; start(); document.getElementById('vclose').focus(); };
-const close = () => { cancelAnimationFrame(raf); sbox.children[si]?.classList.add('seen'); V.classList.remove('on'); document.body.style.overflow = ''; opener && opener.focus(); };
-sbox.addEventListener('click', e => { const b = e.target.closest('.story'); if (b) open(+b.dataset.i); });
-document.getElementById('tapr').addEventListener('click', next);
-document.getElementById('tapl').addEventListener('click', prev);
-document.getElementById('vclose').addEventListener('click', close);
-V.addEventListener('click', e => { if (e.target === V) close(); });
+// arrow keys: next image, then next project
 addEventListener('keydown', e => {
-  if (!V.classList.contains('on')) return;
-  if (e.key === 'Escape') close();
-  if (e.key === 'ArrowRight') next();
-  if (e.key === 'ArrowLeft') prev();
+  if (!PM.classList.contains('on')) return;
+  if (e.key === 'Escape') return closePost();
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+  e.preventDefault();
+  const s = slot.querySelector('.slides'), at = Math.round(s.scrollLeft / s.clientWidth) + d;
+  if (at < 0 || at >= s.children.length) show(cur + d); else s.scrollTo({left: at * s.clientWidth, behavior: 'smooth'});
 });
+addEventListener('hashchange', fromLink); fromLink();
 }
 
 // email: copy address too, since mailto does nothing without a mail app set up
